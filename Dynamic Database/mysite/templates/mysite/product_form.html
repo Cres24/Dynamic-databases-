@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .errorlist {
+            color: #dc3545;
+            list-style: none;
+            padding-left: 0;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-light p-4">
+    <div class="container">
+        <div class="card shadow-sm p-4 mb-5">
+            <h1 class="mb-4">Add a Product</h1>
+
+            <!-- Product Form -->
+            <form method="POST">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="row">
+                    <div class="form-group col-md-6 mb-3">
+                        <label for="{{ form.name.id_for_label }}" class="form-label">Product Name</label>
+                        {{ form.name }}
+                        {% if form.name.errors %}
+                            <div class="errorlist">{{ form.name.errors }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group col-md-6 mb-3">
+                        <label for="{{ form.price.id_for_label }}" class="form-label">Price</label>
+                        {{ form.price }}
+                        {% if form.price.errors %}
+                            <div class="errorlist">{{ form.price.errors }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                {% if form.details %}
+                <div class="form-group mb-3">
+                    <label for="{{ form.details.id_for_label }}" class="form-label">Details</label>
+                    {{ form.details }}
+                    {% if form.details.errors %}
+                        <div class="errorlist">{{ form.details.errors }}</div>
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
